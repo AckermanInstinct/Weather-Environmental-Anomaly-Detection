@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# Node.js and build output
+node_modules/
+dist/
+
+# Logs and macOS metadata
+*.log
+.DS_Store
