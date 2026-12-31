@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap');
+
+body { margin: 0; background: #f3f6f7; color: #14262e; font: 16px/1.5 'IBM Plex Sans', sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 20px; overflow-x: auto; }
+h1 { margin: 0; font-size: 2rem; }
+h2 { font-size: 1.15rem; margin-top: 32px; }
+select { font: inherit; padding: 6px 10px; }
+.year { position: relative; height: 90px; background: #fff; border-bottom: 2px solid #14262e; }
+.mark { position: absolute; bottom: 0; width: 3px; height: 40%; }
+.mark.medium { height: 65%; }
+.mark.high { height: 100%; }
+.mark.warm { background: #c2410c; }
+.mark.cool { background: #1d6fb8; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 0.8rem; }
+table { width: 100%; margin-top: 32px; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d5dee2; }
+td.warm { color: #c2410c; }
+td.cool { color: #1d6fb8; }
+footer { margin-top: 32px; font-size: 0.85rem; color: #51666f; }
