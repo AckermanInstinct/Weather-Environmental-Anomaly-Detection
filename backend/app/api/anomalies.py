@@ -8,9 +8,9 @@ from app.models.anomaly import Anomaly
 router = APIRouter()
 
 
-def fetch_anomalies(city: str | None) -> list[dict]:
+def fetch_anomalies(city: str | None, parameter: str) -> list[dict]:
     engine = create_engine(settings.database_url, connect_args={"connect_timeout": 15})
-    query = select(Anomaly).order_by(Anomaly.day.desc())
+    query = select(Anomaly).where(Anomaly.parameter == parameter).order_by(Anomaly.day.desc())
     if city:
         query = query.where(Anomaly.city == city)
     with Session(engine) as session:
@@ -22,6 +22,6 @@ def fetch_anomalies(city: str | None) -> list[dict]:
 
 
 @router.get("/anomalies")
-def list_anomalies(city: str | None = None) -> list[dict]:
+def list_anomalies(city: str | None = None, parameter: str = "temperature") -> list[dict]:
     """Stored anomalies, newest first."""
-    return fetch_anomalies(city)
+    return fetch_anomalies(city, parameter)
